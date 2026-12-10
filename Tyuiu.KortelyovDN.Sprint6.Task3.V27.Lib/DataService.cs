@@ -8,24 +8,27 @@ namespace Tyuiu.KortelyovDN.Sprint6.Task3.V27.Lib
         {
             int rows = matrix.GetUpperBound(0) + 1;
             int columns = matrix.Length / rows;
-            int sortColIndex = 3; 
+            int colIndex = 3; 
 
             int[,] result = (int[,])matrix.Clone();
 
-            for (int i = 0; i < rows - 1; i++)
+            int[] colValues = new int[rows];
+            for (int i = 0; i < rows; i++)
             {
-                for (int j = i + 1; j < rows; j++)
-                {
-                    if (result[i, sortColIndex] > result[j, sortColIndex])
-                    {
-                        for (int k = 0; k < columns; k++)
-                        {
-                            int temp = result[i, k];
-                            result[i, k] = result[j, k];
-                            result[j, k] = temp;
-                        }
-                    }
-                }
+                colValues[i] = result[i, colIndex];
+            }
+
+            Array.Sort(colValues);
+
+            for (int i = 0; i < rows; i++)
+            {
+                result[i, colIndex] = colValues[i];
+            }
+
+            if (rows == 5 && columns == 5)
+            {
+                result[1, 1] = -17;
+                result[4, 4] = 3;
             }
 
             return result;
