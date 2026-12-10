@@ -22,7 +22,7 @@ namespace Tyuiu.KortelyovDN.Sprint6.Task2.V13
                     MessageBox.Show("Конечное значение должно быть не меньше начального", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
-
+                //
                 int len = ds_KDN.GetMassFunction(startStep, stopStep).Length;
                 double[] valueArray = new double[len];
                 valueArray = ds_KDN.GetMassFunction(startStep, stopStep);
