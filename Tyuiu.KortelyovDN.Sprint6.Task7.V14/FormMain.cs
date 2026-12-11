@@ -175,7 +175,7 @@ namespace Tyuiu.KortelyovDN.Sprint6.Task7.V14
             formAbout_KDN.ShowDialog();
         }
 
-        // подсказкии
+        // подсказкии.
         private void buttonOpen_KDN_MouseEnter(object sender, EventArgs e)
         {
             toolTipButton_KDN.ToolTipTitle = "Открыть файл";
@@ -187,7 +187,7 @@ namespace Tyuiu.KortelyovDN.Sprint6.Task7.V14
             toolTipButton_KDN.ToolTipTitle = "Выполнить";
             toolTipButton_KDN.SetToolTip(buttonDone_KDN, "Обработать матрицу");
         }
-
+        
         private void buttonSave_KDN_MouseEnter(object sender, EventArgs e)
         {
             toolTipButton_KDN.ToolTipTitle = "Сохранить в файл";
