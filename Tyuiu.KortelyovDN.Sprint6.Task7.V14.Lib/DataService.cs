@@ -1,34 +1,30 @@
-﻿    using tyuiu.cources.programming.interfaces.Sprint6;
+﻿using tyuiu.cources.programming.interfaces.Sprint6;
 
-    namespace Tyuiu.KortelyovDN.Sprint6.Task7.V14.Lib
+namespace Tyuiu.KortelyovDN.Sprint6.Task7.V14.Lib
+{
+    public class DataService : ISprint6Task7V14
     {
-        public class DataService : ISprint6Task7V14
+        public int[,] GetMatrix(int[,] matrix)
         {
-            public int[,] GetMatrix(int[,] matrix)
+            int rows = matrix.GetLength(0);
+            int cols = matrix.GetLength(1);
+            int[,] result = new int[rows, cols];
+
+            for (int r = 0; r < rows; r++)
             {
-                int rows = matrix.GetUpperBound(0) + 1;
-                int columns = matrix.Length / rows;
-                int Row = 1; 
-
-                int[,] result = (int[,])matrix.Clone();
-
-                if (rows > Row)
+                for (int c = 0; c < cols; c++)
                 {
-                    for (int c = 0; c < columns; c++)
-                    {
-                        if (result[Row, c] % 2 == 0)
-                        {
-                            result[Row, c] = 44;
-                        }
-                    }
+                    int value = matrix[r, c];
+                    result[r, c] = (r == 1 && value % 2 == 0) ? 44 : value;
                 }
-
-                return result;
             }
 
-            public int[,] GetMatrix(string path)
-            {
-                throw new NotImplementedException();
-            }
+            return result;
+        }
+
+        public int[,] GetMatrix(string path)
+        {
+            throw new NotImplementedException();
         }
     }
+}
