@@ -61,7 +61,7 @@ namespace Tyuiu.KortelyovDN.Sprint6.Task7.V14
 
         private void buttonOpen_KDN_Click(object sender, EventArgs e)
         {
-            openFileDialog_KDN.FileName = "InPutFileTask7V14.csv";
+            openFileDialog_KDN.FileName = "InPutDataFileTask7V14.csv";
             if (openFileDialog_KDN.ShowDialog() == DialogResult.OK)
             {
                 openFilePath_KDN = openFileDialog_KDN.FileName;
