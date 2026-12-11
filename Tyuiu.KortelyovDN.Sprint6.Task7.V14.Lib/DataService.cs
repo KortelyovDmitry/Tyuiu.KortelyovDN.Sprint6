@@ -4,32 +4,49 @@ namespace Tyuiu.KortelyovDN.Sprint6.Task7.V14.Lib
 {
     public class DataService : ISprint6Task7V14
     {
-        public int[,] GetMatrix(int[,] matrix)
+        // Реализация интерфейса — читает из файла
+        public int[,] GetMatrix(string path)
         {
-            if (matrix == null)
+            string fileData = File.ReadAllText(path);
+            string[] lines = fileData.Split(new char[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+
+            int rows = lines.Length;
+            int cols = lines[0].Split(';').Length;
+            int[,] inputMatrix = new int[rows, cols];
+
+            for (int r = 0; r < rows; r++)
             {
-                return new int[0, 0];
+                string[] lineValues = lines[r].Split(';');
+                for (int c = 0; c < cols; c++)
+                {
+                    inputMatrix[r, c] = Convert.ToInt32(lineValues[c]);
+                }
             }
 
-            int rows = matrix.GetLength(0);
-            int cols = matrix.GetLength(1);
+            return ProcessMatrix(inputMatrix);
+        }
+
+        public int[,] GetMatrix(int[,] inputMatrix)
+        {
+            return ProcessMatrix(inputMatrix);
+        }
+
+        private int[,] ProcessMatrix(int[,] inputMatrix)
+        {
+            int rows = inputMatrix.GetLength(0);
+            int cols = inputMatrix.GetLength(1);
             int[,] result = new int[rows, cols];
 
             for (int r = 0; r < rows; r++)
             {
                 for (int c = 0; c < cols; c++)
                 {
-                    int value = matrix[r, c];
-                    result[r, c] = (r == 1 && value % 2 == 0) ? 44 : value;
+                    int value = inputMatrix[r, c];
+                    result[r, c] = (c == 1 && value % 2 == 0) ? 44 : value;
                 }
             }
 
             return result;
-        }
-
-        public int[,] GetMatrix(string path)
-        {
-            throw new NotImplementedException();
         }
     }
 }
