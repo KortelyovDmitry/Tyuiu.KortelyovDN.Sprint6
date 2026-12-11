@@ -6,7 +6,9 @@ namespace Tyuiu.KortelyovDN.Sprint6.Task7.V14.Lib
     {
         public int[,] GetMatrix(string path)
         {
-            string[] lines = File.ReadAllLines(path);
+            string fileData = File.ReadAllText(path);
+            fileData = fileData.Replace("\n", "\r");
+            string[] lines = fileData.Split(new char[] { '\r' }, StringSplitOptions.RemoveEmptyEntries);
 
             int rows = lines.Length;
             int cols = lines[0].Split(';').Length;
@@ -14,14 +16,11 @@ namespace Tyuiu.KortelyovDN.Sprint6.Task7.V14.Lib
 
             for (int r = 0; r < rows; r++)
             {
-                string[] values = lines[r].Split(';');
+                string[] lineValues = lines[r].Split(';');
                 for (int c = 0; c < cols; c++)
                 {
-                    int num = int.Parse(values[c]);
-                    if (r == 1 && num % 2 == 0)
-                        result[r, c] = 44;
-                    else
-                        result[r, c] = num;
+                    int value = Convert.ToInt32(lineValues[c]);
+                    result[r, c] = (r == 1 && value % 2 == 0) ? 44 : value;
                 }
             }
 
