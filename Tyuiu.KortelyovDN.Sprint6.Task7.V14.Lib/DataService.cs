@@ -6,6 +6,11 @@ namespace Tyuiu.KortelyovDN.Sprint6.Task7.V14.Lib
     {
         public int[,] GetMatrix(int[,] matrix)
         {
+            if (matrix == null)
+            {
+                return new int[0, 0];
+            }
+
             int rows = matrix.GetLength(0);
             int cols = matrix.GetLength(1);
             int[,] result = new int[rows, cols];
